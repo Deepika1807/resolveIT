@@ -1,10 +1,38 @@
 <!DOCTYPE html>
-<html lang="en">
+<html xmlns:th="http://www.thymeleaf.org">
 <head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
+    <title>Submit Complaint</title>
+    <link rel="stylesheet" href="/css/style.css">
 </head>
+
 <body>
-$END$
+<h2>Submit a Complaint</h2>
+
+<form method="post" enctype="multipart/form-data" th:action="@{/complaint}">
+    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+
+
+    <label>Title</label>
+    <input type="text" name="title" required>
+
+    <label>Description</label>
+    <textarea name="description" rows="4" required></textarea>
+
+    <label>Urgency</label>
+    <select name="urgency">
+        <option value="HIGH">High</option>
+        <option value="MEDIUM">Medium</option>
+        <option value="LOW">Low</option>
+    </select>
+
+    <label>Submit anonymously?</label>
+    <input type="checkbox" name="anonymous">
+
+    <label>Upload proof (optional)</label>
+    <input type="file" name="file">
+
+    <button type="submit">Submit Complaint</button>
+</form>
+
 </body>
 </html>

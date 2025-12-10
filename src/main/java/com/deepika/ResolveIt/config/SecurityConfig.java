@@ -14,29 +14,20 @@ import org.springframework.security.web.SecurityFilterChain;
 @EnableWebSecurity
 public class SecurityConfig {
 
-    private final UserService userService;
-
-    public SecurityConfig(UserService userService) {
-        this.userService = userService;
-    }
-
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+
         http
-                .authorizeHttpRequests(
-                        req->req
-                                .requestMatchers("/register/**").permitAll()
-                                .anyRequest().authenticated()
-                ).formLogin(Customizer.withDefaults())
-                .logout(Customizer.withDefaults())
-                .userDetailsService(userService);
+                .authorizeHttpRequests(req -> req
+                        .requestMatchers("/register/**", "/anonymousComplaint").permitAll()
+                        .anyRequest().authenticated()
+                )
+                .formLogin(form -> form
+                        .defaultSuccessUrl("/complaint", true)   // ⭐ ALWAYS redirect to complaint form
+                )
+                .logout(Customizer.withDefaults());
+
         return http.build();
     }
-
-    @Bean
-    public PasswordEncoder passwordEncoder() {
-        return new BCryptPasswordEncoder();
-    }
-
 
 }

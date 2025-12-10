@@ -34,6 +34,6 @@ public class AuthenticationController {
     @GetMapping("/confirmToken")
     public String confirmToken(@RequestParam("token") String token, Model model) {
         userService.confirmToken(token);
-        return "confirmToken";
+        return "redirect:/complaint";
     }
 }
