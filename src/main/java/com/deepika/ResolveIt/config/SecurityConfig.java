@@ -19,11 +19,18 @@ public class SecurityConfig {
 
         http
                 .authorizeHttpRequests(req -> req
-                        .requestMatchers("/register/**", "/anonymousComplaint").permitAll()
+                        .requestMatchers("/register/**",
+                                "/anonymousComplaint",
+                                "/css/**",
+                                "/login",
+                                "/js/**",
+                                "/images/**").permitAll()
                         .anyRequest().authenticated()
                 )
                 .formLogin(form -> form
-                        .defaultSuccessUrl("/complaint", true)   // ⭐ ALWAYS redirect to complaint form
+                        .loginPage("/login")
+                        .defaultSuccessUrl("/complaint", true)
+                        .permitAll()
                 )
                 .logout(Customizer.withDefaults());
 
